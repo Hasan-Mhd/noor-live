@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="/noor-live/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Noor turns every student's goal into a constellation. Give, and watch a star light up. A portfolio demo with made-up students and no real payments.">
+  <meta name="theme-color" content="#0A0F1E">
+  <meta property="og:title" content="Noor: light someone's education">
+  <meta property="og:description" content="Every student's goal is a constellation. Every gift lights a star. Portfolio demo.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Noor">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <title>Noor</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0A0F1E; }
+    #load { position: fixed; inset: 0; display: grid; place-items: center; }
+    #load svg { width: 120px; height: 120px; }
+    #load .star { transform-origin: 60px 30px; animation: glow 1.4s ease-in-out infinite alternate; }
+    @keyframes glow { from { transform: scale(.75); opacity: .5; } to { transform: scale(1); opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { #load .star { animation: none; } }
+  </style>
+</head>
+<body>
+  <div id="load" role="status" aria-label="Loading Noor">
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <path d="M57 98 C48 84 36 78 20 76 L20 40 C20 37 22 35 25 36 C40 39 51 48 57 62 Z" fill="#7C5CFF"/>
+      <path d="M63 98 C72 84 84 78 100 76 L100 40 C100 37 98 35 95 36 C80 39 69 48 63 62 Z" fill="#B3A2FF"/>
+      <path d="M6 58 C6 89 30 111 60 111 C90 111 114 89 114 58" fill="none" stroke="#7C5CFF" stroke-width="7" stroke-linecap="round"/>
+      <path class="star" d="M60 6 C62 23 67 28 84 30 C67 32 62 37 60 54 C58 37 53 32 36 30 C53 28 58 23 60 6 Z" fill="#FFB800"/>
+    </svg>
+  </div>
+  <script>addEventListener('flutter-first-frame', () => document.getElementById('load').remove());</script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
